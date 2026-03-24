@@ -1,0 +1,5 @@
+1. create storage account
+2. storage account -> data management -> static website
+3. $web container is created, go to that container and upload the static files
+4. get url like 
+https://<storage-name>.z29.web.core.windows.net/

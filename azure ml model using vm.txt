@@ -1,0 +1,23 @@
+deploy ml model using virtual machine
+
+1. search virtual machine - click create
+2. fill details, ubuntu, free in the image, at the end select inbounds ports SSH, HTTP, HTTPS, then create
+3. one .pem file will be downloaded automatically
+4. wait for initialization after downloading the key
+5. select your created VM -> networking(left side) -> network setting -> create port rule -> inbound port rule ->in destination port ranges = 8080 keep remaining as it is and in the name = allow-8080 (repeat this process for port 3000, 5000 to avoid errors)
+6. click overview -> connect -> connect -> check access -> more ways to connect (at the end) -> connect via azure cli -> configure + check access -> connect
+7. run commands line by line 
+
+7.1 sudo apt update && sudo apt upgrade -y
+7.2 sudo apt install python3-pip python3-venv git -y
+7.3 git clone https://github.com/<your-ml-project-link>
+7.4 cd project-file-name
+7.5 python3 -m venv venv  // create virtual env
+7.6 . venv/bin/activate 
+7.7 pip install -r requirements.txt
+if any error than do follow 7.7.* otherwise continue to 7.8
+7.7.1 sudo apt update
+7.7.2 sudo apt install -y pkg-config libcairo2-dev gcc python3-dev libffi-dev
+7.7.3 pip install --upgrade pip
+7.7.4 pip install -r requirements.txt
+7.8 python app.py 
